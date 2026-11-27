@@ -755,3 +755,266 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* animation */
+
+
+/* =========================================
+   FLOATY — REAL FACIAL EXPRESSIONS v2
+   ========================================= */
+
+/* Smooth acting */
+.floaty-mascot .mascot-eyes span {
+  position: relative;
+  transition:
+    transform 380ms cubic-bezier(.2,.8,.2,1),
+    height 250ms ease,
+    width 250ms ease;
+}
+
+.floaty-mascot .mascot-mouth {
+  transition:
+    transform 300ms ease,
+    width 300ms ease,
+    height 300ms ease,
+    border-radius 300ms ease;
+}
+
+/* Eyebrows */
+.floaty-mascot .mascot-eyes::before,
+.floaty-mascot .mascot-eyes::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 3px;
+  background: #51466d;
+  border-radius: 50px;
+  opacity: 0;
+  transition:
+    transform 300ms ease,
+    opacity 200ms ease,
+    top 300ms ease;
+  z-index: 3;
+}
+
+/* Left eyebrow */
+.floaty-mascot .mascot-eyes::before {
+  left: 20%;
+  top: -9px;
+}
+
+/* Right eyebrow */
+.floaty-mascot .mascot-eyes::after {
+  right: 20%;
+  top: -9px;
+}
+
+/* Eyelids */
+.floaty-mascot .mascot-eyes span::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    145deg,
+    #fff 0%,
+    #f9f7ff 75%,
+    #f2efff 100%
+  );
+  border-radius: inherit;
+  transform: translateY(-120%);
+  transition: transform 300ms ease;
+  pointer-events: none;
+}
+
+/* -----------------------------------------
+   EMAIL — paying attention
+   ----------------------------------------- */
+
+.floaty-mascot.mascot-reaction-email .mascot-eye-left {
+  transform: translate(2px, 1px);
+}
+
+.floaty-mascot.mascot-reaction-email .mascot-eye-right {
+  transform: translate(3px, 1px);
+}
+
+/* Email typing: curious */
+.floaty-mascot.mascot-reaction-email-typing .mascot-eye-left {
+  transform: translate(4px, 0);
+}
+
+.floaty-mascot.mascot-reaction-email-typing .mascot-eye-right {
+  transform: translate(2px, 1px);
+}
+
+/* -----------------------------------------
+   PASSWORD — trying not to look
+   ----------------------------------------- */
+
+.floaty-mascot.mascot-reaction-password
+.mascot-eye-left {
+  transform: translate(-2px, 5px) scaleY(.78);
+}
+
+.floaty-mascot.mascot-reaction-password
+.mascot-eye-right {
+  transform: translate(-1px, 5px) scaleY(.78);
+}
+
+/* -----------------------------------------
+   PASSWORD TYPING — SNEAKY MODE 👀
+   ----------------------------------------- */
+
+.floaty-mascot.mascot-reaction-password-typing
+.mascot-eye-left {
+  transform: translate(7px, 2px) rotate(9deg) scale(.88);
+}
+
+.floaty-mascot.mascot-reaction-password-typing
+.mascot-eye-right {
+  transform: translate(-4px, 3px) rotate(-7deg) scale(.72);
+}
+
+/* Half-squint one eye */
+.floaty-mascot.mascot-reaction-password-typing
+.mascot-eye-right::after {
+  transform: translateY(-15%);
+}
+
+/* Suspicious eyebrows */
+.floaty-mascot.mascot-reaction-password-typing
+.mascot-eyes::before {
+  opacity: 1;
+  transform: rotate(13deg);
+  top: -12px;
+}
+
+.floaty-mascot.mascot-reaction-password-typing
+.mascot-eyes::after {
+  opacity: 1;
+  transform: rotate(-18deg);
+  top: -7px;
+}
+
+/* Tiny crooked smile */
+.floaty-mascot.mascot-reaction-password-typing
+.mascot-mouth {
+  transform: translateX(3px) rotate(-8deg) scale(.8);
+}
+
+/* -----------------------------------------
+   PASSWORD REVEALED — OH, LET ME SEE!
+   ----------------------------------------- */
+
+.floaty-mascot.mascot-reaction-peek
+.mascot-eye-left {
+  transform: translate(2px, -2px) scale(1.45);
+}
+
+.floaty-mascot.mascot-reaction-peek
+.mascot-eye-right {
+  transform: translate(2px, -2px) scale(1.45);
+}
+
+/* Eyebrows shoot upward */
+.floaty-mascot.mascot-reaction-peek
+.mascot-eyes::before,
+.floaty-mascot.mascot-reaction-peek
+.mascot-eyes::after {
+  opacity: 1;
+  top: -15px;
+}
+
+.floaty-mascot.mascot-reaction-peek
+.mascot-eyes::before {
+  transform: rotate(-12deg);
+}
+
+.floaty-mascot.mascot-reaction-peek
+.mascot-eyes::after {
+  transform: rotate(12deg);
+}
+
+/* Surprised mouth */
+.floaty-mascot.mascot-reaction-peek
+.mascot-mouth {
+  width: 9px;
+  height: 9px;
+  border: 2px solid #65577f;
+  border-radius: 50%;
+  transform: translateY(2px);
+}
+
+/* -----------------------------------------
+   CAUGHT — LOOK AWAY QUICKLY 😳
+   ----------------------------------------- */
+
+.floaty-mascot.mascot-reaction-innocent
+.mascot-eye-left {
+  transform: translate(-7px, 1px) scale(.8);
+}
+
+.floaty-mascot.mascot-reaction-innocent
+.mascot-eye-right {
+  transform: translate(-7px, 1px) scale(.8);
+}
+
+/* Awkward raised brows */
+.floaty-mascot.mascot-reaction-innocent
+.mascot-eyes::before,
+.floaty-mascot.mascot-reaction-innocent
+.mascot-eyes::after {
+  opacity: 1;
+  top: -12px;
+}
+
+.floaty-mascot.mascot-reaction-innocent
+.mascot-eyes::before {
+  transform: rotate(-20deg) translateY(-2px);
+}
+
+.floaty-mascot.mascot-reaction-innocent
+.mascot-eyes::after {
+  transform: rotate(18deg) translateY(-2px);
+}
+
+/* Awkward tiny smile */
+.floaty-mascot.mascot-reaction-innocent
+.mascot-mouth {
+  transform: translateY(-1px) scale(.7);
+}
+
+/* -----------------------------------------
+   IDLE — normal relaxed face
+   ----------------------------------------- */
+
+.floaty-mascot.mascot-reaction-idle
+.mascot-eye-left,
+.floaty-mascot.mascot-reaction-idle
+.mascot-eye-right {
+  transform: translate(0, 0) scale(1);
+}
+
+.floaty-mascot.mascot-reaction-idle
+.mascot-eyes::before,
+.floaty-mascot.mascot-reaction-idle
+.mascot-eyes::after {
+  opacity: 0;
+}
+
+.floaty-mascot.mascot-reaction-idle
+.mascot-mouth {
+  transform: none;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .floaty-mascot .mascot-eyes span,
+  .floaty-mascot .mascot-eyes span::after,
+  .floaty-mascot .mascot-eyes::before,
+  .floaty-mascot .mascot-eyes::after,
+  .floaty-mascot .mascot-mouth {
+    transition: none;
+  }
+}
+

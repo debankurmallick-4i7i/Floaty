@@ -1,9 +1,32 @@
+
 import { useState } from 'react'
 import './App.css'
+
+type MascotReaction =
+  | 'idle'
+  | 'email'
+  | 'email-typing'
+  | 'password'
+  | 'password-typing'
+  | 'peek'
+  | 'innocent'
 
 function App() {
   const [isRegistering, setIsRegistering] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+  const [mascotReaction, setMascotReaction] = useState<MascotReaction>('idle')
+
+  const handlePasswordToggle = () => {
+    if (showPassword) {
+      // Busted! Floaty quickly looks away.
+      setMascotReaction('innocent')
+    } else {
+      // The password is visible... and Floaty is curious.
+      setMascotReaction('peek')
+    }
+
+    setShowPassword(!showPassword)
+  }
 
   return (
     <main className="floaty-app">
@@ -37,11 +60,12 @@ function App() {
             <div className="cloud cloud-back" />
             <div className="cloud cloud-front" />
 
-            <div className="floaty-mascot">
+            <div className={`floaty-mascot mascot-reaction-${mascotReaction}`}>
               <div className="mascot-eyes">
-                <span />
-                <span />
+                <span className="mascot-eye mascot-eye-left" />
+                <span className="mascot-eye mascot-eye-right" />
               </div>
+
               <div className="mascot-mouth" />
               <div className="mascot-blush blush-left" />
               <div className="mascot-blush blush-right" />
@@ -51,8 +75,21 @@ function App() {
             <span className="sparkle sparkle-two">✧</span>
             <span className="sparkle sparkle-three">✦</span>
 
-            <div className="floating-note note-one">hello!</div>
-            <div className="floating-note note-two">take it easy ♡</div>
+            <div className="floating-note note-one">
+              {mascotReaction === 'peek'
+                ? 'just a peek 👀'
+                : mascotReaction === 'innocent'
+                  ? 'who, me? ☁'
+                  : 'hello!'}
+            </div>
+
+            <div className="floating-note note-two">
+              {mascotReaction === 'password-typing'
+                ? 'I see nothing...'
+                : mascotReaction === 'password'
+                  ? 'not looking! ♡'
+                  : 'take it easy ♡'}
+            </div>
           </div>
 
           <div className="welcome-footer">
@@ -97,6 +134,9 @@ function App() {
                   type="email"
                   placeholder="you@example.com"
                   autoComplete="email"
+                  onFocus={() => setMascotReaction('email')}
+                  onChange={() => setMascotReaction('email-typing')}
+                  onBlur={() => setMascotReaction('idle')}
                 />
               </div>
 
@@ -109,12 +149,20 @@ function App() {
                     type={showPassword ? 'text' : 'password'}
                     placeholder="Enter your password"
                     autoComplete={isRegistering ? 'new-password' : 'current-password'}
+                    onFocus={() => setMascotReaction('password')}
+                    onChange={() => setMascotReaction('password-typing')}
+                    onBlur={() => {
+                      if (!showPassword) {
+                        setMascotReaction('idle')
+                      }
+                    }}
                   />
 
                   <button
                     type="button"
                     className="password-toggle"
-                    onClick={() => setShowPassword(!showPassword)}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={handlePasswordToggle}
                   >
                     {showPassword ? 'Hide' : 'Show'}
                   </button>
@@ -143,7 +191,11 @@ function App() {
               {isRegistering ? 'Already have an account?' : 'New around here?'}{' '}
               <button
                 type="button"
-                onClick={() => setIsRegistering(!isRegistering)}
+                onClick={() => {
+                  setIsRegistering(!isRegistering)
+                  setShowPassword(false)
+                  setMascotReaction('idle')
+                }}
               >
                 {isRegistering ? 'Sign in' : 'Create an account'}
               </button>
