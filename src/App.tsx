@@ -1,121 +1,165 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [isRegistering, setIsRegistering] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="floaty-app">
+      <header className="floaty-header">
+        <a className="floaty-brand" href="#">
+          <span className="brand-cloud">☁</span>
+          floaty
+        </a>
 
-      <div className="ticks"></div>
+        <span className="header-note">A little personality to your login screen.</span>
+      </header>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <div className="floaty-layout">
+        <section className="welcome-panel">
+          <div className="welcome-copy">
+            <span className="eyebrow">A softer place to sign in</span>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+            <h1>
+              Welcome to
+              <br />
+              your little <span>cloud.</span>
+            </h1>
+
+            <p>
+              Your everyday login, with a little more personality.
+              Come on in.
+            </p>
+          </div>
+
+          <div className="mascot-stage">
+            <div className="cloud cloud-back" />
+            <div className="cloud cloud-front" />
+
+            <div className="floaty-mascot">
+              <div className="mascot-eyes">
+                <span />
+                <span />
+              </div>
+              <div className="mascot-mouth" />
+              <div className="mascot-blush blush-left" />
+              <div className="mascot-blush blush-right" />
+            </div>
+
+            <span className="sparkle sparkle-one">✦</span>
+            <span className="sparkle sparkle-two">✧</span>
+            <span className="sparkle sparkle-three">✦</span>
+
+            <div className="floating-note note-one">hello!</div>
+            <div className="floating-note note-two">take it easy ♡</div>
+          </div>
+
+          <div className="welcome-footer">
+            <span>Made with a little ☁ and a lot of love.</span>
+          </div>
+        </section>
+
+        <section className="login-panel">
+          <div className="login-card">
+            <div className="login-heading">
+              <span className="login-emoji">{isRegistering ? '🌱' : '☁️'}</span>
+
+              <h2>{isRegistering ? 'Make yourself at home' : 'Hey, you!'}</h2>
+
+              <p>
+                {isRegistering
+                  ? 'Create your little corner in the clouds.'
+                  : 'It’s nice to have you back.'}
+              </p>
+            </div>
+
+            <form
+              className="login-form"
+              onSubmit={(event) => event.preventDefault()}
+            >
+              {isRegistering && (
+                <div className="form-field">
+                  <label htmlFor="name">Your name</label>
+                  <input
+                    id="name"
+                    type="text"
+                    placeholder="What should we call you?"
+                    autoComplete="name"
+                  />
+                </div>
+              )}
+
+              <div className="form-field">
+                <label htmlFor="email">Email address</label>
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                />
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="password">Password</label>
+
+                <div className="password-wrapper">
+                  <input
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="Enter your password"
+                    autoComplete={isRegistering ? 'new-password' : 'current-password'}
+                  />
+
+                  <button
+                    type="button"
+                    className="password-toggle"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? 'Hide' : 'Show'}
+                  </button>
+                </div>
+              </div>
+
+              {!isRegistering && (
+                <div className="form-options">
+                  <label className="remember-me">
+                    <input type="checkbox" />
+                    <span>Remember me</span>
+                  </label>
+
+                  <a href="#forgot" className="forgot-link">
+                    Forgot password?
+                  </a>
+                </div>
+              )}
+
+              <button type="submit" className="submit-button">
+                {isRegistering ? 'Create account' : 'Let me in'} <span>→</span>
+              </button>
+            </form>
+
+            <div className="signup-prompt">
+              {isRegistering ? 'Already have an account?' : 'New around here?'}{' '}
+              <button
+                type="button"
+                onClick={() => setIsRegistering(!isRegistering)}
+              >
+                {isRegistering ? 'Sign in' : 'Create an account'}
+              </button>
+            </div>
+
+            <div className="login-divider">
+              <span>no rush, you're right on time</span>
+            </div>
+          </div>
+
+          <div className="login-bottom-note">
+            <span>☁</span> A tiny moment of calm in your day.
+          </div>
+        </section>
+      </div>
+    </main>
   )
 }
 
