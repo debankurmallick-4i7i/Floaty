@@ -114,4 +114,4 @@ Floaty/
 
 ## 📄 License
 
-License to be decided.
+[MIT](LICENSE) © 2026 Debankur Mallick
