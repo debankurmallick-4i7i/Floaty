@@ -1,85 +1,116 @@
-# Floaty ☁️
+<p align="center"><img src="docs/images/banner.svg" alt="Floaty - a little personality for your login screen" width="100%"></p>
 
-### A little personality to your login screen.
+<p align="center">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
+  <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white">
+  <img alt="CSS" src="https://img.shields.io/badge/Animation-Pure_CSS-8b78dc?style=for-the-badge&logo=css&logoColor=white">
+</p>
 
-Floaty is a playful, animated login-screen UI project built with React and TypeScript. It aims to turn an ordinary login experience into something more expressive, interactive, and fun through floating mascots, subtle animations, and personality-driven reactions.
+<p align="center">
+  <b>A login screen doesn't have to be boring.</b><br>
+  <a href="#-meet-the-reactions">Reactions</a> ·
+  <a href="#-quick-start">Quick start</a> ·
+  <a href="#-deploy">Deploy</a> ·
+  <a href="#-roadmap">Roadmap</a>
+</p>
 
-> A login screen doesn't have to be boring.
+<p align="center"><img src="docs/images/login.jpg" alt="Floaty login screen" width="90%"></p>
 
-## ✨ Vision
+## ✨ Features
 
-Floaty is designed to bring a little life to login interfaces through animated characters that react to user interactions, making the experience feel warm, playful, and memorable.
+| | |
+|---|---|
+| ☁️ **Reactive mascot** | Changes face as you focus, type and reveal your password |
+| 💬 **Speech bubbles** | Little messages that follow the mood |
+| 🔁 **Sign in and sign up** | Switch between both forms on one screen |
+| 🎈 **Ambient motion** | Bobbing mascot, drifting notes and pulsing sparkles |
+| 📱 **Responsive** | Adapts from desktop to small phones |
+| 🧘 **Reduced motion** | Respects the `prefers-reduced-motion` setting |
 
-## 🚀 Planned Features
+> [!NOTE]
+> Floaty is a **front-end UI project**. The form does not send, check or store any credentials.
 
-- Animated mascot characters
-- Interactive reactions to input fields
-- Playful password interactions
-- Responsive login interface
-- Floating mini characters
-- Live date and time display
-- Smooth animations and transitions
-- A clean, customizable interface
+## 👀 Meet the reactions
 
-*Features are under active development and may change.*
+| You do this | Floaty's state |
+|---|---|
+| Nothing yet | `idle` |
+| Focus the email field | `email` |
+| Type your email | `email-typing` |
+| Focus the password field | `password` · "not looking! ♡" |
+| Type your password | `password-typing` · "I see nothing..." |
+| Press **Show** | `peek` · "just a peek 👀" |
+| Press **Hide** | `innocent` · "who, me? ☁" |
 
-## 🛠️ Tech Stack
+| Typing a password | Caught peeking |
+|---|---|
+| ![Floaty looking away while a password is typed](docs/images/password.jpg) | ![Floaty peeking at a visible password](docs/images/peek.jpg) |
 
-- React
-- TypeScript
-- Vite
-- CSS
-- ESLint
+## 📸 More screens
 
-## 💻 Getting Started
+| Create account | Mobile |
+|---|---|
+| <img src="docs/images/register.jpg" alt="Create account form" width="600"> | <img src="docs/images/mobile.jpg" alt="Mobile layout" width="230"> |
 
-### Prerequisites
+## 🚀 Quick start
 
-- [Node.js](https://nodejs.org/)
-- npm
-
-### Installation
-
-Clone the repository:
+You need a current [Node.js](https://nodejs.org/) LTS release and npm.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/floaty.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd floaty
-```
-
-Install dependencies:
-
-```bash
+git clone https://github.com/debankurmallick-4i7i/Floaty.git
+cd Floaty
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-## 📜 Available Scripts
+Open the URL that Vite prints. The app is served under the `/Floaty/` path.
 
 | Command | Description |
 |---|---|
 | `npm run dev` | Start the development server |
-| `npm run build` | Build for production |
-| `npm run lint` | Run ESLint |
+| `npm run build` | Type-check and build for production |
 | `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
+| `npm run deploy` | Build and publish `dist/` to GitHub Pages |
 
-## 📌 Project Status
+## 🌍 Deploy
 
-Floaty is currently in its early development stage. The core UI, animations, and interactions are being developed.
+The project is configured for GitHub Pages (`base: '/Floaty/'` in `vite.config.ts`).
 
-## 🤝 Contributing
+```bash
+npm run deploy
+```
 
-Contributions, ideas, suggestions, and feedback are welcome once the project repository is available publicly.
+Then, in the repository's **Settings → Pages**, publish from the `gh-pages` branch.
+If you rename the repository, update `base` to match.
+
+## 🗂️ Project structure
+
+```
+Floaty/
+├── src/
+│   ├── App.tsx       # layout, form and mascot state
+│   ├── App.css       # mascot, reactions and animations
+│   ├── index.css
+│   └── main.tsx
+├── public/
+└── vite.config.ts
+```
+
+## 🗺️ Roadmap
+
+- [x] Animated mascot
+- [x] Reactions to input fields and password visibility
+- [x] Responsive login and sign-up layout
+- [ ] Floating mini characters
+- [ ] Live date and time
+- [ ] Success and error reactions
+- [ ] Easy theming
+
+## 👤 Author
+
+**Debankur Mallick** · [@debankurmallick-4i7i](https://github.com/debankurmallick-4i7i)
 
 ## 📄 License
 
